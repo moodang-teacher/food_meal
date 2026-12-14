@@ -1,0 +1,8 @@
+{
+  "name": "food_meal",
+  "description": "승우앱 리믹스",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

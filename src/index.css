@@ -1,0 +1,122 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Core Color Hunt Palette: #FFEDB9 · #FFCB56 · #FFA259 · #FF7E7E */
+  --color-palette-cream: #FFEDB9;
+  --color-palette-amber: #FFCB56;
+  --color-palette-tangerine: #FFA259;
+  --color-palette-coral: #FF7E7E;
+
+  /* Light Mode Semantic Surfaces & Ink (Warm Ivory 60% / Butter Cream 30% / Coral-Tangerine 10%) */
+  --color-canvas: #FFFDF7;
+  --color-surface-elevated: #FFFFFF;
+  --color-surface-soft: #FFF7DF;
+  --color-surface-muted: #F9EED1;
+  --color-bezel-shell: #F6E9C8;
+  --color-border-hairline: #E8D9B8;
+  --color-border-strong: #D9C49A;
+
+  --color-ink: #241916;
+  --color-ink-muted: #665249;
+  --color-ink-subtle: #8C756A;
+
+  /* Accessible Coral Primary Action & High-Contrast Pairings */
+  --color-accent: #DF5656;
+  --color-accent-hover: #C84444;
+  --color-accent-soft: #FFE4E4;
+  --color-accent-on: #FFFFFF;
+
+  --color-warm-gold: #A86800;
+  --color-warm-tangerine: #B85200;
+
+  /* Dark Mode Semantic Surfaces & Ink (Deep Espresso Canvas + Luminous Palette Accents) */
+  --color-dark-canvas: #15110F;
+  --color-dark-surface-elevated: #1E1815;
+  --color-dark-surface-soft: #261E1A;
+  --color-dark-surface-muted: #302621;
+  --color-dark-bezel-shell: #2B221D;
+  --color-dark-border-hairline: #3C3029;
+  --color-dark-border-strong: #544339;
+
+  --color-dark-ink: #FFF7E6;
+  --color-dark-ink-muted: #D5C3B3;
+  --color-dark-ink-subtle: #A28F80;
+
+  --color-dark-accent: #FF7E7E;
+  --color-dark-accent-hover: #FF9494;
+  --color-dark-accent-soft: #3B2020;
+  --color-dark-accent-on: #1F110E;
+
+  --color-dark-warm-gold: #FFCB56;
+  --color-dark-warm-tangerine: #FFA259;
+
+  /* Typography: Pretendard Korean-First + Fraunces Display + JetBrains Mono */
+  --font-display: "Fraunces", "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-headline: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-title: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-label: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", "Pretendard Variable", monospace;
+
+  /* Spacing Scale */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-page-margin: 20px;
+
+  /* Motion Curves */
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    font-family: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, p {
+    word-break: keep-all;
+  }
+}
+
+/* Supanova Double-Bezel Card Architecture (outer bezel shell + borderless elevated inner plate) */
+.bezel-shell {
+  padding: 6px;
+  border-radius: 22px;
+  background-color: rgba(255, 237, 185, 0.45);
+  border: 1px solid #E8D9B8;
+  transition: border-color 160ms var(--ease-spring), background-color 160ms var(--ease-spring), transform 180ms var(--ease-spring);
+}
+
+.dark .bezel-shell {
+  background-color: rgba(43, 34, 29, 0.72);
+  border-color: #3C3029;
+}
+
+.bezel-shell-active {
+  padding: 6px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, rgba(255, 237, 185, 0.75), rgba(255, 203, 86, 0.35), rgba(255, 126, 126, 0.25));
+  border: 1px solid #DF5656;
+  transition: border-color 160ms var(--ease-spring), background-color 160ms var(--ease-spring), transform 180ms var(--ease-spring);
+}
+
+.dark .bezel-shell-active {
+  background: linear-gradient(135deg, rgba(255, 126, 126, 0.25), rgba(255, 162, 89, 0.2), rgba(255, 203, 86, 0.14));
+  border-color: #FF7E7E;
+}
+
+.bezel-plate {
+  border-radius: 16px;
+  background-color: #FFFFFF;
+}
+
+.dark .bezel-plate {
+  background-color: #1E1815;
+}
